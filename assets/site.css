@@ -526,7 +526,6 @@ nav .star-list a { display: grid; grid-template-columns: 44px 1fr; grid-template
 nav .star-list a:hover { background: var(--slate-100); }
 .star-list small { grid-column: 2; font-weight: 500; font-size: 14px; color: var(--slate-500); }
 .star-ic { grid-row: 1 / 3; justify-self: center; width: 44px; height: auto; border-radius: 4px; }
-.star-ic.tall { width: auto; height: 40px; }
 
 /* The menu button and the panel it slides in from the right, on narrow screens only. */
 .menu-btn, .mnav, .mnav-shade { display: none; }
