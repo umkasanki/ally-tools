@@ -3,8 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AllyKeyboard — an on-screen keyboard for head-tracker users</title>
-  <meta name="description" content="A native macOS on-screen keyboard for head-tracker and pointer-only users: one big button to hide it, suggestions in a column that learn your words, layouts you can change.">
+  <title>AllyKeyboard — Free On-Screen Keyboard for Mac</title>
+  <meta name="description" content="Free virtual keyboard for Mac, made for head mouse users: large keys, word prediction that learns your words, one button to hide it. A Hot Virtual Keyboard alternative.">
+  <!-- SEO -->
+  <link rel="canonical" href="https://allytools.app/keyboard.html">
+  <meta name="theme-color" content="#f8fafc">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ally Tools">
+  <meta property="og:title" content="AllyKeyboard — Free On-Screen Keyboard for Mac">
+  <meta property="og:description" content="Free virtual keyboard for Mac, made for head mouse users: large keys, word prediction that learns your words, one button to hide it. A Hot Virtual Keyboard alternative.">
+  <meta property="og:url" content="https://allytools.app/keyboard.html">
+  <meta property="og:image" content="https://allytools.app/images/og-keyboard.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AllyKeyboard", "url": "https://allytools.app/keyboard.html", "description": "Free on-screen keyboard for macOS made for head mouse and head tracker users: large keys, word prediction that learns your words, and one big button to hide it.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Accessibility", "operatingSystem": "macOS 26 or later", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://github.com/umkasanki/ally-keyboard/releases/latest", "installUrl": "https://allytools.app/install.html?app=keyboard", "image": "https://allytools.app/images/og-keyboard.png", "screenshot": "https://allytools.app/images/keyboard-panel.png", "isAccessibleForFree": true, "sameAs": "https://github.com/umkasanki/ally-keyboard"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ally Tools", "item": "https://allytools.app/"}, {"@type": "ListItem", "position": 2, "name": "AllyKeyboard", "item": "https://allytools.app/keyboard.html"}]}</script>
+  <!-- /SEO -->
   <link rel="stylesheet" href="assets/site.css?v=5">
 </head>
 <body>
@@ -33,7 +51,7 @@
         <a class="back" href="index.html">← Ally Tools</a>
         <h1>AllyKeyboard</h1>
         <p class="subtitle" style="margin-top:14px">An on-screen keyboard that comes when you type and steps aside when you don't.</p>
-        <p class="lead">Click the keys with a head tracker, an eye tracker or a trackball. It floats above
+        <p class="lead">A virtual keyboard for Mac. Click the keys with a head mouse, an eye tracker or a trackball. It floats above
           every window and never takes the focus from the app you are typing into.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#install">Install AllyKeyboard — free</a>
@@ -49,7 +67,7 @@
           <p class="kb-note-text"><span class="kb-typed">Hi Sam,<br>The trip looks perfect! Thank you.</span><span class="kb-caret"></span></p>
         </div>
         <div class="kb-board-wrap" aria-hidden="true">
-          <img class="kb-board" src="images/keyboard-panel.png" alt="" width="1702" height="632">
+          <img fetchpriority="high" class="kb-board" src="images/keyboard-panel.png" alt="" width="1702" height="632">
           <div class="kb-keys" aria-hidden="true"></div>
         </div>
         <div class="kb-balloon" aria-hidden="true">
@@ -106,8 +124,8 @@
         </div>
         <div class="art pattern">
           <div class="typing">
-            <img class="panel" src="images/keyboard-panel.png" alt="AllyKeyboard" width="1702" height="632">
-            <img class="panel balloon" src="images/suggestions-balloon.png" alt="Typing “perf”: the suggestion balloon offers perfect, perfectly, perfection and performance, one per line" width="546" height="278">
+            <img loading="lazy" decoding="async" class="panel" src="images/keyboard-panel.png" alt="AllyKeyboard" width="1702" height="632">
+            <img loading="lazy" decoding="async" class="panel balloon" src="images/suggestions-balloon.png" alt="Typing “perf”: the suggestion balloon offers perfect, perfectly, perfection and performance, one per line" width="546" height="278">
           </div>
         </div>
       </div>
@@ -177,7 +195,7 @@
           <p>The language key shows the flag of the input source in use and switches to the next one enabled in
             macOS with a single click. The keys relabel at once and type in the new language.</p>
         </div>
-        <div class="art pattern"><div class="marked" style="overflow:hidden;border-radius:2.4% / 6%"><img class="panel" src="images/keyboard-panel.png" alt="The keyboard with the language key, showing a flag, marked" width="1702" height="632" style="width:100%;filter:none"><span class="mark-ring" style="left:92.6%;top:10.0%;width:6.9%;height:16.6%"></span></div></div>
+        <div class="art pattern"><div class="marked" style="overflow:hidden;border-radius:2.4% / 6%"><img loading="lazy" decoding="async" class="panel" src="images/keyboard-panel.png" alt="The keyboard with the language key, showing a flag, marked" width="1702" height="632" style="width:100%;filter:none"><span class="mark-ring" style="left:92.6%;top:10.0%;width:6.9%;height:16.6%"></span></div></div>
       </div>
       <div class="row">
         <div>
@@ -187,7 +205,7 @@
             arrows: to the start or end of the line, a screen up or down, without reaching for a scroll bar. With ⇧
             armed they select as they move; with ⌘, Home and End go to the start and end of the whole document.</p>
         </div>
-        <div class="art pattern"><div class="marked" style="overflow:hidden;border-radius:2.4% / 6%"><img class="panel" src="images/keyboard-panel.png" alt="The keyboard with the Home, Up, Down and End keys marked" width="1702" height="632" style="width:100%;filter:none"><span class="mark-ring" style="left:86.6%;top:24.3%;width:6.9%;height:59.6%"></span></div></div>
+        <div class="art pattern"><div class="marked" style="overflow:hidden;border-radius:2.4% / 6%"><img loading="lazy" decoding="async" class="panel" src="images/keyboard-panel.png" alt="The keyboard with the Home, Up, Down and End keys marked" width="1702" height="632" style="width:100%;filter:none"><span class="mark-ring" style="left:86.6%;top:24.3%;width:6.9%;height:59.6%"></span></div></div>
       </div>
     </div>
   </section>
@@ -226,7 +244,7 @@
           <a class="btn btn-white" href="https://github.com/umkasanki/ally-keyboard/blob/main/docs/LAYOUTS.md">The layout editor in detail</a>
         </div>
         <div class="art pattern">
-          <img class="panel" src="images/keyboard-panel.png" alt="AllyKeyboard with the Extended layout" width="1702" height="632">
+          <img loading="lazy" decoding="async" class="panel" src="images/keyboard-panel.png" alt="AllyKeyboard with the Extended layout" width="1702" height="632">
         </div>
       </div>
     </div>

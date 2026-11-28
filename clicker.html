@@ -3,8 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AllyClicker — click by pausing, for Mac</title>
-  <meta name="description" content="A native macOS dwell-click tool for head-tracker and other pointer-only users: left, right and double click, drag and scroll by holding the cursor still.">
+  <title>AllyClicker — Free Dwell Click Software for Mac</title>
+  <meta name="description" content="Free dwell clicking for macOS: rest the cursor to left, right or double click, drag and scroll. For head mouse and eye tracker users — a Point-N-Click alternative.">
+  <!-- SEO -->
+  <link rel="canonical" href="https://allytools.app/clicker.html">
+  <meta name="theme-color" content="#f8fafc">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ally Tools">
+  <meta property="og:title" content="AllyClicker — Free Dwell Click Software for Mac">
+  <meta property="og:description" content="Free dwell clicking for macOS: rest the cursor to left, right or double click, drag and scroll. For head mouse and eye tracker users — a Point-N-Click alternative.">
+  <meta property="og:url" content="https://allytools.app/clicker.html">
+  <meta property="og:image" content="https://allytools.app/images/og-clicker.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AllyClicker", "url": "https://allytools.app/clicker.html", "description": "Free dwell-click software for macOS: rest the cursor to left, right or double click, drag and auto-scroll. Made for head mouse, head tracker and eye tracker users.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Accessibility", "operatingSystem": "macOS 14 or later", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://github.com/umkasanki/ally-clicker/releases/latest", "installUrl": "https://allytools.app/install.html?app=clicker", "image": "https://allytools.app/images/og-clicker.png", "screenshot": "https://allytools.app/images/settings-behavior.png", "isAccessibleForFree": true, "sameAs": "https://github.com/umkasanki/ally-clicker"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ally Tools", "item": "https://allytools.app/"}, {"@type": "ListItem", "position": 2, "name": "AllyClicker", "item": "https://allytools.app/clicker.html"}]}</script>
+  <!-- /SEO -->
   <link rel="stylesheet" href="assets/site.css?v=5">
 </head>
 <body>
@@ -33,7 +51,7 @@
         <a class="back" href="index.html">← Ally Tools</a>
         <h1>AllyClicker</h1>
         <p class="subtitle" style="margin-top:14px">The mouse actions you use every day — by pausing the cursor.</p>
-        <p class="lead">A slim panel at the edge of the screen. Rest the cursor on an action and it
+        <p class="lead">Dwell clicking for Mac: a slim panel at the edge of the screen. Rest the cursor on an action and it
           is armed; rest it on your target and the action happens there. No hands, no physical
           buttons. Built to replace the aging Windows Point-N-Click for a fully paralyzed user.</p>
         <div class="actions">
@@ -42,7 +60,7 @@
         </div>
       </div>
       <div class="hero-art">
-        <img src="images/clicker-panel.png" alt="The AllyClicker panel" width="100" height="500" style="width:90px; border-radius:10px">
+        <img fetchpriority="high" src="images/clicker-panel.png" alt="The AllyClicker panel" width="100" height="500" style="width:90px; border-radius:10px">
       </div>
     </div>
   </div>
@@ -70,7 +88,7 @@
         <div class="stage pattern" inert>
           <!-- The real panel; a red layer over the armed button, as the app shows it. -->
           <div class="panel-wrap">
-            <img class="clicker-img" src="images/clicker-panel.png" alt="The AllyClicker panel" width="100" height="500">
+            <img loading="lazy" decoding="async" class="clicker-img" src="images/clicker-panel.png" alt="The AllyClicker panel" width="100" height="500">
             <span class="armed" aria-hidden="true"></span>
           </div>
 
@@ -189,7 +207,7 @@
         </div>
         <div class="art pattern">
           <div class="pair">
-            <img class="panel" src="images/clicker-panel.png" alt="The AllyClicker panel" width="100" height="500" style="width:70px; border-radius:10px">
+            <img loading="lazy" decoding="async" class="panel" src="images/clicker-panel.png" alt="The AllyClicker panel" width="100" height="500" style="width:70px; border-radius:10px">
           </div>
         </div>
       </div>
@@ -205,7 +223,7 @@
             held, the drag gives up rather than leave a button pressed that isn't.</p>
         </div>
         <div class="art pattern">
-          <img class="framed" src="images/settings-behavior.png" alt="AllyClicker settings, Behavior tab: AutoMouse Delay, panel button, Default to Left Click, Automatic Cancel, idle-disarm, drag timings" width="740" height="752" style="max-width:min(420px, 100%)">
+          <img loading="lazy" decoding="async" class="framed" src="images/settings-behavior.png" alt="AllyClicker settings, Behavior tab: AutoMouse Delay, panel button, Default to Left Click, Automatic Cancel, idle-disarm, drag timings" width="740" height="752" style="max-width:min(420px, 100%)">
         </div>
       </div>
 
@@ -221,8 +239,8 @@
         </div>
         <div class="art pattern">
           <div class="pair">
-            <img class="framed" src="images/panel-horizontal.png" alt="The panel laid out horizontally" width="768" height="208" style="max-width:min(320px, 100%)">
-            <img class="framed" src="images/panel-collapsed.png" alt="The panel collapsed to its show / hide button" width="208" height="208" style="max-width:min(90px, 100%)">
+            <img loading="lazy" decoding="async" class="framed" src="images/panel-horizontal.png" alt="The panel laid out horizontally" width="768" height="208" style="max-width:min(320px, 100%)">
+            <img loading="lazy" decoding="async" class="framed" src="images/panel-collapsed.png" alt="The panel collapsed to its show / hide button" width="208" height="208" style="max-width:min(90px, 100%)">
           </div>
         </div>
       </div>
@@ -250,7 +268,7 @@
           <div class="as-demo">
             <div class="as-stage" role="img" aria-label="Over a link the Scroll button opens it in a new tab. Over the page it drops a red anchor; the page scrolls faster the farther the cursor moves from it, slower back toward it, and stops when the cursor holds still. Then Left click is armed again, and resting on a link opens the next page.">
               <div class="panel-wrap">
-                <img class="clicker-img" src="images/clicker-panel.png" alt="" width="100" height="500">
+                <img loading="lazy" decoding="async" class="clicker-img" src="images/clicker-panel.png" alt="" width="100" height="500">
                 <span class="armed"></span>
               </div>
               <div class="window as-window">
@@ -313,11 +331,11 @@
         <p class="muted">Changes apply at once and are saved by themselves; Reset to defaults brings the factory values back.</p>
       </div>
       <div class="gallery">
-        <figure><img src="images/settings-behavior.png" alt="Settings, Behavior tab" width="740" height="752">
+        <figure><img loading="lazy" decoding="async" src="images/settings-behavior.png" alt="Settings, Behavior tab" width="740" height="752">
           <figcaption><strong>Behavior</strong> — pause timings to a hundredth of a second, Default to Left, Automatic Cancel, idle-disarm, tremor tolerance, auto-scroll speed and exit, launch at login.</figcaption></figure>
-        <figure><img src="images/settings-panel.png" alt="Settings, Panel tab" width="740" height="752">
+        <figure><img loading="lazy" decoding="async" src="images/settings-panel.png" alt="Settings, Panel tab" width="740" height="752">
           <figcaption><strong>Panel</strong> — vertical or horizontal; turn each button on or off and reorder them; icon style and size; panel width and opacity; launch collapsed.</figcaption></figure>
-        <figure><img src="images/settings-effects.png" alt="Settings, Effects tab" width="740" height="752">
+        <figure><img loading="lazy" decoding="async" src="images/settings-effects.png" alt="Settings, Effects tab" width="740" height="752">
           <figcaption><strong>Effects</strong> — sounds on or off, the click and arming sounds with preview, volume and your own files, and the ripple.</figcaption></figure>
       </div>
     </div>

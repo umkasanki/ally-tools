@@ -3,8 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ally Tools — hands-free Mac, hassle-free</title>
-  <meta name="description" content="Two small macOS apps for people who control a computer with a head tracker, an eye tracker or any pointer: a mouse panel that is always there, and a keyboard that comes when you need to type.">
+  <title>Ally Tools — Free Dwell Clicker &amp; On-Screen Keyboard for Mac</title>
+  <meta name="description" content="Free Mac apps for head mouse, head tracker and eye tracker users: AllyClicker clicks when you pause the cursor; AllyKeyboard types with large keys and smart suggestions.">
+  <!-- SEO -->
+  <link rel="canonical" href="https://allytools.app/">
+  <meta name="theme-color" content="#f8fafc">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ally Tools">
+  <meta property="og:title" content="Ally Tools — Free Dwell Clicker &amp; On-Screen Keyboard for Mac">
+  <meta property="og:description" content="Free Mac apps for head mouse, head tracker and eye tracker users: AllyClicker clicks when you pause the cursor; AllyKeyboard types with large keys and smart suggestions.">
+  <meta property="og:url" content="https://allytools.app/">
+  <meta property="og:image" content="https://allytools.app/images/og-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Ally Tools", "url": "https://allytools.app/", "description": "Free hands-free tools for Mac: a dwell clicker and an on-screen keyboard."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "SoftwareApplication", "name": "AllyClicker", "url": "https://allytools.app/clicker.html", "description": "Free dwell-click software for macOS: rest the cursor to left, right or double click, drag and auto-scroll. Made for head mouse, head tracker and eye tracker users.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Accessibility", "operatingSystem": "macOS 14 or later", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://github.com/umkasanki/ally-clicker/releases/latest", "installUrl": "https://allytools.app/install.html?app=clicker", "image": "https://allytools.app/images/og-clicker.png", "screenshot": "https://allytools.app/images/settings-behavior.png", "isAccessibleForFree": true, "sameAs": "https://github.com/umkasanki/ally-clicker"}}, {"@type": "ListItem", "position": 2, "item": {"@type": "SoftwareApplication", "name": "AllyKeyboard", "url": "https://allytools.app/keyboard.html", "description": "Free on-screen keyboard for macOS made for head mouse and head tracker users: large keys, word prediction that learns your words, and one big button to hide it.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Accessibility", "operatingSystem": "macOS 26 or later", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://github.com/umkasanki/ally-keyboard/releases/latest", "installUrl": "https://allytools.app/install.html?app=keyboard", "image": "https://allytools.app/images/og-keyboard.png", "screenshot": "https://allytools.app/images/keyboard-panel.png", "isAccessibleForFree": true, "sameAs": "https://github.com/umkasanki/ally-keyboard"}}]}</script>
+  <!-- /SEO -->
   <link rel="stylesheet" href="assets/site.css?v=5">
 </head>
 <body>
@@ -26,8 +44,8 @@
           <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="star-list" id="star-list" hidden>
-          <a href="https://github.com/umkasanki/ally-clicker" target="_blank" rel="noopener"><img src="images/clicker-panel.png" alt="" width="100" height="500" class="star-ic tall">AllyClicker<small>The mouse panel</small><span class="sr-only"> (opens in a new tab)</span></a>
-          <a href="https://github.com/umkasanki/ally-keyboard" target="_blank" rel="noopener"><img src="images/keyboard-panel.png" alt="" width="1702" height="632" class="star-ic">AllyKeyboard<small>The on-screen keyboard</small><span class="sr-only"> (opens in a new tab)</span></a>
+          <a href="https://github.com/umkasanki/ally-clicker" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="images/clicker-panel.png" alt="" width="100" height="500" class="star-ic tall">AllyClicker<small>The mouse panel</small><span class="sr-only"> (opens in a new tab)</span></a>
+          <a href="https://github.com/umkasanki/ally-keyboard" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="images/keyboard-panel.png" alt="" width="1702" height="632" class="star-ic">AllyKeyboard<small>The on-screen keyboard</small><span class="sr-only"> (opens in a new tab)</span></a>
         </div>
       </div>
     </nav>
@@ -39,9 +57,10 @@
     <div class="container">
       <span class="badge"><span class="dot"></span>Free for macOS · made for head trackers</span>
       <h1>Hands-free,<br><span class="soft">hassle-free.</span></h1>
-      <p class="lead">Ally Tools are two small Mac apps for people who control a computer with a
-        head tracker, an eye tracker or any pointer, and no hands. A mouse panel that is always
-        there, and a keyboard that comes when you need to type and steps aside when you don't.
+      <p class="lead">Ally Tools are two free Mac apps for people who control a computer with a
+        head mouse, a head tracker, an eye tracker or any pointer, and no hands. A dwell-click panel
+        that is always there, and an on-screen keyboard that comes when you need to type and steps
+        aside when you don't.
         No hunting for tiny buttons, no wrestling with settings — just the work you sat down to do.</p>
       <div class="actions">
         <a class="btn btn-primary" href="#install">Install both — free</a>
@@ -50,11 +69,11 @@
 
       <div class="desk">
         <figure class="keyboard">
-          <img src="images/keyboard-panel.png" alt="AllyKeyboard: a large dark on-screen keyboard with a yellow hide button" width="1702" height="632">
+          <img fetchpriority="high" src="images/keyboard-panel.png" alt="AllyKeyboard: a large dark on-screen keyboard with a yellow hide button" width="1702" height="632">
           <figcaption>AllyKeyboard — when you need to type</figcaption>
         </figure>
         <figure class="clicker">
-          <img src="images/clicker-panel.png" alt="The AllyClicker panel: left, right and double click, drag and scroll" width="100" height="500">
+          <img fetchpriority="high" src="images/clicker-panel.png" alt="The AllyClicker panel: left, right and double click, drag and scroll" width="100" height="500">
         </figure>
       </div>
       <p class="muted" style="font-size:15px; margin-top:-4px">…and AllyClicker at the edge of the screen — always there.</p>
@@ -114,7 +133,7 @@
         <div class="stage pattern" inert>
           <!-- The real panel; a red layer over the armed button, as the app shows it. -->
           <div class="panel-wrap">
-            <img class="clicker-img" src="images/clicker-panel.png" alt="The AllyClicker panel" width="100" height="500">
+            <img loading="lazy" decoding="async" class="clicker-img" src="images/clicker-panel.png" alt="The AllyClicker panel" width="100" height="500">
             <span class="armed" aria-hidden="true"></span>
           </div>
 
@@ -234,8 +253,8 @@
         <!-- The balloon stands where it stood on screen: 283 pt from the keyboard's left
              edge, just below it (the keyboard is 851 × 316 pt, the balloon 273 × 139 pt). -->
         <div class="typing">
-          <img class="panel" src="images/keyboard-panel.png" alt="AllyKeyboard with the Extended layout" width="1702" height="632">
-          <img class="panel balloon" src="images/suggestions-balloon.png" alt="Typing “perf”: the suggestion balloon offers perfect, perfectly, perfection and performance, one per line" width="546" height="278">
+          <img loading="lazy" decoding="async" class="panel" src="images/keyboard-panel.png" alt="AllyKeyboard with the Extended layout" width="1702" height="632">
+          <img loading="lazy" decoding="async" class="panel balloon" src="images/suggestions-balloon.png" alt="Typing “perf”: the suggestion balloon offers perfect, perfectly, perfection and performance, one per line" width="546" height="278">
         </div>
       </div>
     </div>
