@@ -62,7 +62,7 @@
     scenes.forEach(s => { s.classList.toggle('active', s.dataset.scene === name); s.classList.remove('fired', 'chosen'); });
     caption.textContent = captions[name];
     armed.classList.remove('on'); anchor.classList.remove('on');
-    stage.querySelectorAll('.ripple, .menu li.hover, .page a.hover, .calm.on').forEach(e =>
+    stage.querySelectorAll('.ripple, .menu li.hover, .page .lnk.hover, .calm.on').forEach(e =>
       e.classList.contains('ripple') ? e.remove() : e.classList.remove('hover', 'on'));
     const scene = scenes.find(s => s.dataset.scene === name);
     if (name === 'brush') turnTo(scene, 'list');
@@ -110,7 +110,7 @@
       const read = async (from, pageName) => {
         await sleep(600); if (!live()) return null;
         let pt = await brush(from, live); if (!pt || !live()) return null;
-        const lines = [...page(pageName).querySelectorAll('.line')].filter(l => !l.querySelector('a'));
+        const lines = [...page(pageName).querySelectorAll('.line')].filter(l => !l.querySelector('.lnk'));
         const inline = page(pageName).querySelector('[data-inline]');
         const stops = [lines[0], lines[Math.floor(lines.length / 3)], inline, lines[lines.length - 1]];
         for (const stop of stops) {

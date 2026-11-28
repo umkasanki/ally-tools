@@ -210,8 +210,8 @@
     .page.dense { gap: 7px; padding-top: 18px; }
     .page.dense .line { height: 9px; }
     .page-title { margin: 0 0 2px; font-weight: 800; font-size: 19px; }
-    .page a { color: #0a66c2; text-decoration: underline; text-underline-offset: 3px; font-size: 17px; width: max-content; }
-    .page a.hover { background: #e0f2fe; border-radius: 6px; }
+    .page .lnk { color: #0a66c2; text-decoration: underline; text-underline-offset: 3px; font-size: 17px; width: max-content; }
+    .page .lnk.hover { background: #e0f2fe; border-radius: 6px; }
     .page .line { height: 10px; margin: 0; border-radius: 6px; background: var(--slate-200); }
     .page .line.short { width: 60%; margin-bottom: 8px; }
     .page .line:has(.inline) { height: auto; background: none; font-size: 15px; color: var(--slate-500); }
