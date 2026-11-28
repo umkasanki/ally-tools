@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Ally Tools</title>
+  <meta name="description" content="AllyClicker and AllyKeyboard collect nothing and send nothing: no accounts, no analytics, no network access. What stays on your Mac, and how to remove it.">
+  <!-- SEO -->
+  <link rel="canonical" href="https://allytools.app/privacy.html">
+  <meta name="theme-color" content="#f8fafc">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ally Tools">
+  <meta property="og:title" content="Privacy Policy — Ally Tools">
+  <meta property="og:description" content="AllyClicker and AllyKeyboard collect nothing and send nothing: no accounts, no analytics, no network access.">
+  <meta property="og:url" content="https://allytools.app/privacy.html">
+  <meta property="og:image" content="https://allytools.app/images/og-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ally Tools", "item": "https://allytools.app/"}, {"@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "https://allytools.app/privacy.html"}]}</script>
+  <!-- /SEO -->
+  <link rel="stylesheet" href="assets/site.css?v=9">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="mark"><span></span></span>Ally Tools</a>
+    <nav aria-label="Main">
+      <a href="index.html#why">Why two tools</a>
+      <a href="clicker.html">AllyClicker</a>
+      <a href="keyboard.html">AllyKeyboard</a>
+      <a href="install.html">Install</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="page-hero pattern">
+    <div class="container" style="grid-template-columns:minmax(0,1fr)">
+      <div>
+        <a class="back" href="index.html">← Ally Tools</a>
+        <h1>Privacy Policy</h1>
+        <p class="lead">The short version: AllyClicker and AllyKeyboard collect nothing and send nothing.
+          No accounts, no analytics, no tracking. Everything they keep stays on your Mac.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container privacy">
+    <article class="guide-doc">
+      <section>
+        <h2>The apps</h2>
+        <p>Neither app has any code that connects to the internet. They don't check for updates, send usage
+          statistics or crash reports, or show ads, and you never sign in. They read your screen only through
+          the macOS Accessibility permission you grant them, and only to do their job, as described below.</p>
+
+        <h3>AllyClicker</h3>
+        <p>To click, drag and scroll for you, AllyClicker watches where the pointer is and, through Accessibility,
+          checks whether the element under it is a link (to choose between a middle click and auto-scroll). This
+          happens in the moment and is not saved.</p>
+        <p>It keeps one thing: your settings, in
+          <kbd>~/Library/Application Support/AllyClicker</kbd>, with any sound files you choose.</p>
+
+        <h3>AllyKeyboard</h3>
+        <p>AllyKeyboard types by sending key presses to the app in front. It may ask Accessibility what kind of
+          field has the focus and whether it is empty — the character count, never the text.</p>
+        <p>To make better suggestions it learns from what you type <em>with it</em>: the words you use and which
+          word tends to follow which. It does not learn in password fields, or whenever macOS turns on secure
+          input. The learned words, together with your settings and layouts, are kept in
+          <kbd>~/Library/Application Support/AllyKeyboard</kbd> and never leave your Mac.</p>
+        <p>You are in control of the learning: turn off <b>Learn the words you type</b> in Settings →
+          Suggestions, edit the learned-word list there, or use <b>Forget Word Pairs…</b>.</p>
+        <p>One exception, and only if you put it on your layout yourself: the <b>Translate</b> key copies the
+          selected text and opens it in Google Translate in your browser. Nothing is sent until you press it, and
+          then it is sent by your browser, under
+          <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+      </section>
+
+      <section>
+        <h2>This website</h2>
+        <p>allytools.app sets no cookies, has no analytics and loads nothing from other sites. It is hosted on
+          GitHub Pages, and GitHub may log visitors' IP addresses for security, as its
+          <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>
+          describes.</p>
+      </section>
+
+      <section>
+        <h2>Downloads and Homebrew</h2>
+        <p>The apps are downloaded from GitHub, which counts downloads. If you install with Homebrew, Homebrew
+          collects anonymous usage statistics of its own unless you turn them off with
+          <kbd>brew analytics off</kbd>; see <a href="https://docs.brew.sh/Analytics">Homebrew's analytics page</a>.
+          Neither of these sends anything to me.</p>
+      </section>
+
+      <section>
+        <h2>Removing everything</h2>
+        <p>Delete the app, then the folder named above. To revoke its access, remove it from System Settings →
+          Privacy &amp; Security → Accessibility.</p>
+      </section>
+
+      <section>
+        <h2>Questions and changes</h2>
+        <p>Ask in Discussions for
+          <a href="https://github.com/umkasanki/ally-clicker/discussions">AllyClicker</a> or
+          <a href="https://github.com/umkasanki/ally-keyboard/discussions">AllyKeyboard</a>. Both apps are open
+          source, so all of the above can be checked in their code. If this policy changes, the new version will
+          be posted here with a new date.</p>
+        <p class="small">Last updated: November 28, 2026.</p>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <span>Ally Tools — <a href="clicker.html">AllyClicker</a> and <a href="keyboard.html">AllyKeyboard</a></span>
+    <span><a href="https://github.com/umkasanki/ally-clicker">AllyClicker on GitHub</a> ·
+      <a href="https://github.com/umkasanki/ally-keyboard">AllyKeyboard on GitHub</a></span>
+    <span>Questions? Ask in Discussions:
+      <a href="https://github.com/umkasanki/ally-clicker/discussions">AllyClicker</a> ·
+      <a href="https://github.com/umkasanki/ally-keyboard/discussions">AllyKeyboard</a></span>
+    <span><a href="privacy.html">Privacy</a></span>
+  </div>
+</footer>
+
+<script src="assets/nav.js?v=3"></script>
+</body>
+</html>

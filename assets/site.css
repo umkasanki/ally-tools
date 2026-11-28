@@ -373,6 +373,8 @@ body[data-app="keyboard"] [data-for]:not([data-for~="keyboard"]) { display: none
 .toc a { color: var(--slate-600); text-decoration: none; padding: 7px 12px; border-radius: 9px; font-weight: 500; }
 .toc a:hover { background: #fff; color: var(--slate-900); }
 .toc em { font-style: normal; font-size: 12px; color: #b45309; font-weight: 700; margin-left: 4px; }
+.privacy { padding-top: 56px; padding-bottom: 96px; }
+.privacy .guide-doc kbd { white-space: normal; overflow-wrap: anywhere; }
 .guide-doc { max-width: 760px; font-size: 18px; line-height: 1.65; }
 .guide-doc section { padding: 0 0 56px; margin-bottom: 56px; border-bottom: 1px solid var(--slate-200); scroll-margin-top: 96px; }
 .guide-doc section:last-child { border-bottom: 0; margin-bottom: 0; }
