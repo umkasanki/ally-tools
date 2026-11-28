@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Install Ally Tools</title>
   <meta name="description" content="How to install AllyClicker and AllyKeyboard on a Mac: with Homebrew or from the .dmg, then allowing them in Accessibility.">
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=5">
 </head>
 <!-- data-app picks whose steps are shown: both, clicker or keyboard. Elements marked
      data-for show only for the apps they name. -->
 <body data-app="both">
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="container">
     <a class="brand" href="index.html"><span class="mark"><span></span></span>Ally Tools</a>
-    <nav>
+    <nav aria-label="Main">
       <a href="index.html#why">Why two tools</a>
       <a href="clicker.html">AllyClicker</a>
       <a href="keyboard.html">AllyKeyboard</a>
@@ -23,7 +24,7 @@
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <div class="page-hero pattern guide-hero">
     <div class="container">
       <div>
@@ -32,11 +33,11 @@
         <p class="lead">Install with Homebrew, allow the app in Accessibility, start it once more.
           Ten minutes the first time; after that, updates are one line.</p>
 
-        <div class="picker" role="radiogroup" aria-label="Which app to install">
+        <div class="picker" role="group" aria-label="Which app to install">
           <span class="picker-label">I'm installing</span>
-          <button role="radio" data-pick="both" aria-checked="true">Both</button>
-          <button role="radio" data-pick="clicker" aria-checked="false">AllyClicker</button>
-          <button role="radio" data-pick="keyboard" aria-checked="false">AllyKeyboard</button>
+          <button type="button" data-pick="both" aria-pressed="true">Both</button>
+          <button type="button" data-pick="clicker" aria-pressed="false">AllyClicker</button>
+          <button type="button" data-pick="keyboard" aria-pressed="false">AllyKeyboard</button>
         </div>
       </div>
       <ol class="quick">
@@ -259,6 +260,7 @@ brew trust umkasanki/tap
       </section>
     </article>
   </div>
+  <p class="sr-only" role="status" id="copy-status"></p>
 </main>
 
 <footer>
@@ -276,7 +278,7 @@ brew trust umkasanki/tap
     const apps = ['both', 'clicker', 'keyboard'];
     const pick = app => {
       document.body.dataset.app = app;
-      document.querySelectorAll('[data-pick]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.pick === app)));
+      document.querySelectorAll('[data-pick]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pick === app)));
     };
     const asked = new URLSearchParams(location.search).get('app');
     pick(apps.includes(asked) ? asked : 'both');
@@ -290,11 +292,14 @@ brew trust umkasanki/tap
       pre.querySelectorAll('[data-for]').forEach(e => { if (!e.dataset.for.split(' ').includes(document.body.dataset.app)) e.remove(); });
       pre.querySelectorAll('.c').forEach(e => e.remove());
       const text = pre.textContent.split('\n').map(l => l.trimEnd()).filter(Boolean).join('\n');
-      try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
-      catch { btn.textContent = 'Select and copy'; }
+      const said = document.getElementById('copy-status');
+      try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; said.textContent = 'Copied to the clipboard.'; }
+      catch { btn.textContent = 'Select and copy'; said.textContent = 'Could not copy: select the commands and copy them.'; }
+      setTimeout(() => { said.textContent = ''; }, 1600);
       setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
     }));
   })();
 </script>
+<script src="assets/nav.js?v=3"></script>
 </body>
 </html>

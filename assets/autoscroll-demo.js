@@ -20,12 +20,12 @@
   // A long article to scroll through.
   const para = n => Array.from({ length: n }, (_, i) => `<p${i === n - 1 ? ' class="short"' : ''}></p>`).join('');
   // Links all the way down, so wherever the scroll stops one is in sight.
-  const see = t => `<p class="link-line">More: <a href="#" tabindex="-1" data-next>${t}</a></p>`;
+  const see = t => `<p class="link-line">More: <span class="as-link" data-next>${t}</span></p>`;
   const topics = ['Choosing a head mouse', 'Typing without hands', 'Dwell time, explained', 'Reading long pages',
     'A laptop on the go', 'Rest breaks that work', 'Settings worth a look', 'Small fixes, big help',
     'Questions from readers', 'Sounds and feedback', 'Two screens, one cursor', 'What comes next'];
   const article = () => `<h4>Field notes</h4>${para(3)}
-    <p class="link-line">See also: <a href="#" tabindex="-1" data-tab>Head tracking on a Mac</a></p>${para(3)}` +
+    <p class="link-line">See also: <span class="as-link" data-tab>Head tracking on a Mac</span></p>${para(3)}` +
     topics.map((t, i) => `<h5>Part ${i + 1}</h5>${para(2)}${see(t)}${para(2)}${i % 4 === 1 ? '<div class="pic"></div>' : ''}`).join('');
   const page = t => `<h4>${t}</h4>${para(3)}<div class="pic"></div>${para(4)}<h5>First things</h5>${para(5)}${para(3)}`;
   const tabOn = $('.as-tab.on');
@@ -214,12 +214,16 @@
     step('speed', 'The red anchor marks where the scroll started. The farther below it the cursor is, the faster the page scrolls.');
   }
 
-  if (reduce) { still(); addEventListener('resize', still); return; }
+  // Pause: one still frame of the scroll; Play starts it over.
+  let paused = reduce, seen = false;
+  const toggle = demo.querySelector('.anim-toggle');
+  const label = () => { if (!toggle) return; toggle.querySelector('span').textContent = paused ? 'Play animation' : 'Pause animation';
+    toggle.querySelector('path').setAttribute('d', paused ? 'M4 2l10 6-10 6z' : 'M4 2h3v12H4zM9 2h3v12H9z'); };
+  const go = () => { run++; if (paused) still(); else if (seen) play(run); else reset(); };
+  if (toggle) toggle.addEventListener('click', () => { paused = !paused; label(); go(); });
+  label();
+  addEventListener('resize', () => { if (paused) still(); });
   setScroll(0);
   // Play while on screen; start over from the beginning when it comes back.
-  new IntersectionObserver(entries => {
-    const seen = entries.some(e => e.isIntersecting);
-    run++;
-    if (seen) play(run); else reset();
-  }, { threshold: .3 }).observe(stage);
+  new IntersectionObserver(entries => { seen = entries.some(e => e.isIntersecting); go(); }, { threshold: .3 }).observe(stage);
 })();

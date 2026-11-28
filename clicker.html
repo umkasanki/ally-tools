@@ -5,19 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AllyClicker — click by pausing, for Mac</title>
   <meta name="description" content="A native macOS dwell-click tool for head-tracker and other pointer-only users: left, right and double click, drag and scroll by holding the cursor still.">
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=5">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="container">
     <a class="brand" href="index.html"><span class="mark"><span></span></span>Ally Tools</a>
-    <nav>
+    <nav aria-label="Main">
       <a href="index.html#why">Why two tools</a>
       <a href="clicker.html" class="current">AllyClicker</a>
       <a href="keyboard.html">AllyKeyboard</a>
       <a href="install.html">Install</a>
-      <a class="star" href="https://github.com/umkasanki/ally-clicker" target="_blank" rel="noopener" aria-label="Star AllyClicker on GitHub">
+      <a class="star" href="https://github.com/umkasanki/ally-clicker" target="_blank" rel="noopener" aria-label="Star on GitHub: AllyClicker (opens in a new tab)">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
         <span>Star on GitHub</span>
       </a>
@@ -25,7 +26,7 @@
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <div class="page-hero pattern">
     <div class="container">
       <div>
@@ -57,16 +58,16 @@
           machine-gun clicks.</p>
       </div>
       <div class="clicker-demo">
-        <div class="tabs" role="tablist" aria-label="AllyClicker actions">
-          <button role="tab" data-scene="left" aria-selected="true">Left click</button>
-          <button role="tab" data-scene="right" aria-selected="false">Right click</button>
-          <button role="tab" data-scene="double" aria-selected="false">Double click</button>
-          <button role="tab" data-scene="drag" aria-selected="false">Drag</button>
-          <button role="tab" data-scene="scroll" aria-selected="false">Scroll</button>
-          <button role="tab" data-scene="brush" aria-selected="false">Brush to cancel</button>
+        <div class="tabs" role="group" aria-label="Show an AllyClicker action">
+          <button type="button" data-scene="left" aria-pressed="true">Left click</button>
+          <button type="button" data-scene="right" aria-pressed="false">Right click</button>
+          <button type="button" data-scene="double" aria-pressed="false">Double click</button>
+          <button type="button" data-scene="drag" aria-pressed="false">Drag</button>
+          <button type="button" data-scene="scroll" aria-pressed="false">Scroll</button>
+          <button type="button" data-scene="brush" aria-pressed="false">Brush to cancel</button>
         </div>
 
-        <div class="stage pattern" aria-live="polite">
+        <div class="stage pattern" inert>
           <!-- The real panel; a red layer over the armed button, as the app shows it. -->
           <div class="panel-wrap">
             <img class="clicker-img" src="images/clicker-panel.png" alt="The AllyClicker panel" width="100" height="500">
@@ -163,6 +164,7 @@
         </div>
 
         <p class="caption" id="scene-caption">Rest on Left click, then on the button — it is pressed.</p>
+        <div class="anim-bar"><button class="anim-toggle" type="button" data-anim="clicker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg><span>Pause animation</span></button></div>
       </div>
     </div>
   </section>
@@ -203,7 +205,7 @@
             held, the drag gives up rather than leave a button pressed that isn't.</p>
         </div>
         <div class="art pattern">
-          <img class="framed" src="images/settings-behavior.png" alt="AllyClicker settings, Behavior tab: AutoMouse Delay, panel button, Default to Left Click, Automatic Cancel, idle-disarm, drag timings" width="740" height="752" style="max-width:420px">
+          <img class="framed" src="images/settings-behavior.png" alt="AllyClicker settings, Behavior tab: AutoMouse Delay, panel button, Default to Left Click, Automatic Cancel, idle-disarm, drag timings" width="740" height="752" style="max-width:min(420px, 100%)">
         </div>
       </div>
 
@@ -219,8 +221,8 @@
         </div>
         <div class="art pattern">
           <div class="pair">
-            <img class="framed" src="images/panel-horizontal.png" alt="The panel laid out horizontally" width="768" height="208" style="max-width:320px">
-            <img class="framed" src="images/panel-collapsed.png" alt="The panel collapsed to its show / hide button" width="208" height="208" style="max-width:90px">
+            <img class="framed" src="images/panel-horizontal.png" alt="The panel laid out horizontally" width="768" height="208" style="max-width:min(320px, 100%)">
+            <img class="framed" src="images/panel-collapsed.png" alt="The panel collapsed to its show / hide button" width="208" height="208" style="max-width:min(90px, 100%)">
           </div>
         </div>
       </div>
@@ -278,7 +280,8 @@
               <li data-step="stop">Hold still — stop</li>
               <li data-step="open">A link — next page</li>
             </ol>
-            <p class="as-caption" aria-live="polite"></p>
+            <p class="as-caption"></p>
+            <div class="anim-bar"><button class="anim-toggle" type="button" data-anim="autoscroll"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg><span>Pause animation</span></button></div>
           </div>
         </div>
       </div>
@@ -354,7 +357,8 @@ brew install --cask allyclicker</pre>
       <a href="https://github.com/umkasanki/ally-keyboard">AllyKeyboard on GitHub</a></span>
   </div>
 </footer>
-<script src="assets/clicker-demo.js"></script>
-  <script src="assets/autoscroll-demo.js"></script>
+<script src="assets/clicker-demo.js?v=2"></script>
+  <script src="assets/autoscroll-demo.js?v=2"></script>
+<script src="assets/nav.js?v=3"></script>
 </body>
 </html>

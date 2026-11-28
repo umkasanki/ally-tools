@@ -6,7 +6,7 @@
 (() => {
   const stage = document.querySelector('.stage');
   if (!stage) return;
-  const tabs = [...document.querySelectorAll('.tabs [role=tab]')];
+  const tabs = [...document.querySelectorAll('.tabs [data-scene]')];
   const scenes = [...stage.querySelectorAll('.scene')];
   const panel = stage.querySelector('.panel-wrap');
   const armed = stage.querySelector('.armed');
@@ -24,7 +24,7 @@
   };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rest = 650;                       // how long the cursor holds still before an action
-  let auto = true, run = 0;
+  let auto = true, run = 0, paused = reduce, current = 'left';
 
   const rel = el => { const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
     return { x: r.left - s.left + r.width / 2, y: r.top - s.top + r.height / 2, w: r.width, h: r.height }; };
@@ -58,7 +58,7 @@
   const turnTo = (scene, page) => scene.querySelectorAll('.page').forEach(p => p.classList.toggle('shown', p.dataset.page === page));
 
   function show(name) {
-    tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.scene === name)));
+    tabs.forEach(t => t.setAttribute('aria-pressed', String(t.dataset.scene === name)));
     scenes.forEach(s => { s.classList.toggle('active', s.dataset.scene === name); s.classList.remove('fired', 'chosen'); });
     caption.textContent = captions[name];
     armed.classList.remove('on'); anchor.classList.remove('on');
@@ -77,10 +77,11 @@
     const scene = show(name);
     const i = order.indexOf(name);
     const target = scene.querySelector('[data-target]');
-    if (reduce) {
+    current = name;
+    if (paused) {
       if (name === 'brush') { turnTo(scene, 'a1'); return; }
       scene.classList.add('fired'); if (name === 'right') scene.classList.add('chosen');
-      arm(0); setPointer(rel(target)); return;
+      arm(0); setPointer(rel(target)); pointer.classList.remove('hidden'); return;
     }
     const start = { x: stage.clientWidth * .55, y: stage.clientHeight * .85 };
     pointer.classList.add('hidden');                     // no jump across the stage: fade out, place, fade in
@@ -207,11 +208,17 @@
   }
 
   tabs.forEach(t => t.addEventListener('click', () => { auto = false; run++; play(t.dataset.scene, run); }));
+  // Pause: the scene stops on its last frame; Play goes on from it, scene after scene.
+  const toggle = document.querySelector('.anim-toggle[data-anim="clicker"]');
+  const label = () => { if (!toggle) return; toggle.querySelector('span').textContent = paused ? 'Play animation' : 'Pause animation';
+    toggle.querySelector('path').setAttribute('d', paused ? 'M4 2l10 6-10 6z' : 'M4 2h3v12H4zM9 2h3v12H9z'); };
+  if (toggle) toggle.addEventListener('click', () => { paused = !paused; run++; if (!paused) auto = true; play(current, run); label(); });
+  label();
   // Start when the demo comes into view; play the scenes in turn until a tab is chosen.
   new IntersectionObserver((entries, obs) => {
     if (!entries.some(e => e.isIntersecting)) return;
     obs.disconnect();
-    if (auto) { run++; play('left', run); }                 // not over a scene already chosen
+    if (auto && !paused) { run++; play('left', run); }                 // not over a scene already chosen
   }, { threshold: .35 }).observe(stage);
   show('left');
 })();
