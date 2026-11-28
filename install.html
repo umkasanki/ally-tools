@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install Ally Tools</title>
+  <meta name="description" content="How to install AllyClicker and AllyKeyboard on a Mac: with Homebrew or from the .dmg, then allowing them in Accessibility.">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<!-- data-app picks whose steps are shown: both, clicker or keyboard. Elements marked
+     data-for show only for the apps they name. -->
+<body data-app="both">
+
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="mark"><span></span></span>Ally Tools</a>
+    <nav>
+      <a href="index.html#why">Why two tools</a>
+      <a href="clicker.html">AllyClicker</a>
+      <a href="keyboard.html">AllyKeyboard</a>
+      <a href="install.html" class="current">Install</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-hero pattern guide-hero">
+    <div class="container">
+      <div>
+        <a class="back" href="index.html">← Ally Tools</a>
+        <h1>Install in three steps.</h1>
+        <p class="lead">Install with Homebrew, allow the app in Accessibility, start it once more.
+          Ten minutes the first time; after that, updates are one line.</p>
+
+        <div class="picker" role="radiogroup" aria-label="Which app to install">
+          <span class="picker-label">I'm installing</span>
+          <button role="radio" data-pick="both" aria-checked="true">Both</button>
+          <button role="radio" data-pick="clicker" aria-checked="false">AllyClicker</button>
+          <button role="radio" data-pick="keyboard" aria-checked="false">AllyKeyboard</button>
+        </div>
+      </div>
+      <ol class="quick">
+        <li><b>1</b><div><strong>Install</strong><span>One Homebrew command — or the .dmg, with an extra step.</span></div></li>
+        <li><b>2</b><div><strong>Allow in Accessibility</strong><span>The switch that lets it <span data-for="clicker">click</span><span data-for="keyboard">type</span><span data-for="both">click and type</span> for you.</span></div></li>
+        <li><b>3</b><div><strong>Start it again</strong><span>The permission takes effect on the next launch.</span></div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="container guide">
+    <aside class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <a href="#requirements">Requirements</a>
+      <a href="#homebrew">Homebrew <em>recommended</em></a>
+      <a href="#dmg">The .dmg file</a>
+      <a href="#accessibility">Allow in Accessibility</a>
+      <a href="#update">Update and remove</a>
+      <a href="#trouble">When something is wrong</a>
+      <a href="#login">The login screen</a>
+    </aside>
+
+    <article class="guide-doc">
+      <section id="requirements">
+        <h2>Requirements</h2>
+        <ul class="reqs">
+          <li data-for="clicker both"><strong>AllyClicker</strong> — macOS 14 Sonoma or later.</li>
+          <li data-for="keyboard both"><strong>AllyKeyboard</strong> — macOS 26 Tahoe or later.</li>
+          <li>An administrator account: installing asks for the password you log in with.</li>
+        </ul>
+        <div class="note">
+          <strong>Can't click well enough to do this yet?</strong> macOS has dwell clicking of its own that works before
+          anything is installed: <b>System Settings → Accessibility → Pointer Control → Alternative Control Methods</b>.
+          Turn on dwell there and use it for the steps below<span data-for="clicker both">; turn it off afterwards if you prefer AllyClicker</span>.
+        </div>
+      </section>
+
+      <section id="why-two">
+        <h2>Two ways to install — one of them easier</h2>
+        <p>Ally Tools are signed with a certificate of their own, not one issued by Apple: Apple's comes with a paid
+          developer membership, and these are free apps given away to a handful of people. macOS treats anything
+          downloaded that Apple has not vouched for as suspect: it puts an invisible <em>quarantine</em> mark on the
+          file and refuses to open it.</p>
+        <p><strong>Homebrew removes that mark as part of installing.</strong> A web browser does not. That is the whole
+          difference between the two ways — and it matters here more than usual, because the way past the refusal is a
+          trip to System Settings, or a command typed into Terminal. If you are setting this up for someone else, use
+          Homebrew and spare them the question.</p>
+      </section>
+
+      <section id="homebrew">
+        <p class="eyebrow">Way 1 · recommended</p>
+        <h2>Homebrew</h2>
+        <p>Homebrew is a free, widely used package manager for macOS: a program that installs other programs. One command
+          installs an app, another updates it, a third removes it cleanly.</p>
+
+        <h3>If you don't have Homebrew yet</h3>
+        <p>Open <b>Terminal</b> (⌘ Space, type <kbd>Terminal</kbd>, Return) and paste this line from
+          <a href="https://brew.sh">brew.sh</a>:</p>
+        <div class="code"><pre>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</pre><button class="copy">Copy</button></div>
+        <p>It asks for your password and may install Apple's Command Line Tools first, which takes a few minutes. When it
+          finishes it prints two or three commands of its own — <strong>run them</strong>, or Terminal won't find
+          Homebrew afterwards.</p>
+
+        <h3>Install <span data-for="clicker">AllyClicker</span><span data-for="keyboard">AllyKeyboard</span><span data-for="both">both apps</span></h3>
+        <div class="code"><pre><span class="c"># once: add the collection and trust it</span>
+brew tap umkasanki/tap
+brew trust umkasanki/tap
+
+<span data-for="both">brew install --cask allyclicker allykeyboard</span><span data-for="clicker">brew install --cask allyclicker</span><span data-for="keyboard">brew install --cask allykeyboard</span></pre><button class="copy">Copy</button></div>
+        <p>The first line adds the Ally Tools collection; the second says you trust it — Homebrew asks this once for any
+          collection that is not its own, and again when you later add a <em>new</em> app from it. That is normal. The
+          last line puts the app<span data-for="both">s</span> in your Applications folder with the quarantine mark
+          already cleared, so <span data-for="both">they open</span><span data-for="clicker keyboard">it opens</span>
+          the first time without argument.</p>
+        <p class="next">Next: <a href="#accessibility">allow <span data-for="clicker">AllyClicker</span><span data-for="keyboard">AllyKeyboard</span><span data-for="both">them</span> in Accessibility →</a></p>
+      </section>
+
+      <section id="dmg">
+        <p class="eyebrow">Way 2</p>
+        <h2>The .dmg file</h2>
+        <p>A disk image: one file that behaves like a disc. You open it and drag the app into Applications — the ordinary
+          way Mac software is handed out. Because of the quarantine mark, macOS stops the first launch once; the steps
+          below get past it.</p>
+
+        <ol class="gsteps">
+          <li>
+            <h3>Download</h3>
+            <p>Get the latest release:</p>
+            <div class="actions left">
+              <a class="btn btn-primary" data-for="clicker both" href="https://github.com/umkasanki/ally-clicker/releases/latest">AllyClicker .dmg</a>
+              <a class="btn btn-primary" data-for="keyboard both" href="https://github.com/umkasanki/ally-keyboard/releases/latest">AllyKeyboard .dmg</a>
+            </div>
+            <p class="small">On the release page, click the file ending in <kbd>.dmg</kbd> under <em>Assets</em>.</p>
+          </li>
+          <li>
+            <h3>Drag it into Applications</h3>
+            <p>Open the downloaded file. A window shows the app beside a shortcut to your Applications folder: drag the app
+              onto the folder. Then close the window and eject the disk image — it is in the Finder sidebar under
+              <em>Locations</em>, with an eject symbol.</p>
+          </li>
+          <li>
+            <h3>Open it — and expect a refusal</h3>
+            <p>Double-click the app in Applications. macOS says it <em>cannot verify that the app is free of malware</em>
+              and offers only <b>Move to Bin</b> and <b>Done</b>.</p>
+            <div class="note warn"><strong>Press Done.</strong> Moving it to the Bin deletes the app, and then there is
+              nothing left to allow. Nothing is wrong with it: macOS is saying that Apple hasn't vouched for it.</div>
+          </li>
+          <li>
+            <h3>Allow it in Privacy &amp; Security</h3>
+            <p>Open <b>System Settings → Privacy &amp; Security</b> and scroll the right side almost to the bottom, to the
+              <b>Security</b> heading. There is a line saying the app <em>was blocked to protect your Mac</em>, with an
+              <b>Open Anyway</b> button. Press it, give your password or Touch ID, and confirm with <b>Open</b>.</p>
+            <p class="small">The line stays for about an hour after the refusal. If it isn't there, double-click the app
+              once more and come back.</p>
+          </li>
+          <li>
+            <h3>Open it again</h3>
+            <p>It starts normally now, and every time after.</p>
+          </li>
+        </ol>
+
+        <div class="note"><strong>"Right-click → Open" no longer works.</strong> Older guides say that holding Control and
+          choosing Open gets past the block. On current macOS it doesn't — use Open Anyway.</div>
+
+        <h3>Or, if you're at home in Terminal</h3>
+        <p>One command does steps 3–5 before you ever open the app:</p>
+        <div class="code"><pre><span data-for="clicker both">xattr -dr com.apple.quarantine /Applications/AllyClicker.app</span><span data-for="both">
+</span><span data-for="keyboard both">xattr -dr com.apple.quarantine /Applications/AllyKeyboard.app</span></pre><button class="copy">Copy</button></div>
+        <p class="next">Next: <a href="#accessibility">allow <span data-for="clicker">AllyClicker</span><span data-for="keyboard">AllyKeyboard</span><span data-for="both">them</span> in Accessibility →</a></p>
+      </section>
+
+      <section id="accessibility">
+        <p class="eyebrow">Both ways</p>
+        <h2>Allow in Accessibility</h2>
+        <p>macOS doesn't let one app <span data-for="clicker">click on your behalf</span><span data-for="keyboard">send keystrokes to another</span><span data-for="both">click on your behalf or send keystrokes to another</span>
+          unless you say so. You say it once<span data-for="both">, for each app</span>.</p>
+        <ol class="gsteps">
+          <li>
+            <h3>Open the list</h3>
+            <p><b>System Settings → Privacy &amp; Security → Accessibility.</b> A list of apps appears, each with a switch.</p>
+          </li>
+          <li>
+            <h3>Turn the switch on</h3>
+            <p>Find <span data-for="clicker">AllyClicker</span><span data-for="keyboard">AllyKeyboard</span><span data-for="both">AllyClicker and AllyKeyboard</span>
+              and turn <span data-for="both">their switches</span><span data-for="clicker keyboard">its switch</span> on; macOS asks for your password or Touch ID.
+              Not in the list? Press <b>+</b> under it, pick the app in Applications, choose <b>Open</b>, then turn on the
+              switch that appears.</p>
+          </li>
+          <li>
+            <h3>Quit and start it again</h3>
+            <p>Easy to miss, and nothing works without it: an app reads its permissions when it starts, so a switch
+              turned on while it runs has no effect until the next launch.</p>
+          </li>
+        </ol>
+        <p class="done">That's it — <span data-for="clicker">rest the cursor on a panel button and you're clicking</span><span data-for="keyboard">dwell on a key and you're typing</span><span data-for="both">rest on a panel button to click, dwell on a key to type</span>.
+          See <span data-for="clicker both"><a href="clicker.html">what AllyClicker can do</a></span><span data-for="both"> and </span><span data-for="keyboard both"><a href="keyboard.html">what AllyKeyboard can do</a></span>.</p>
+      </section>
+
+      <section id="update">
+        <h2>Update and remove</h2>
+        <h3>Installed with Homebrew</h3>
+        <div class="code"><pre><span class="c"># update to the newest release</span>
+<span data-for="both">brew upgrade --cask allyclicker allykeyboard</span><span data-for="clicker">brew upgrade --cask allyclicker</span><span data-for="keyboard">brew upgrade --cask allykeyboard</span>
+
+<span class="c"># remove the app; --zap removes its settings too</span>
+<span data-for="both">brew uninstall --cask allyclicker allykeyboard</span><span data-for="clicker">brew uninstall --cask allyclicker</span><span data-for="keyboard">brew uninstall --cask allykeyboard</span>
+<span data-for="both">brew uninstall --zap --cask allyclicker allykeyboard</span><span data-for="clicker">brew uninstall --zap --cask allyclicker</span><span data-for="keyboard">brew uninstall --zap --cask allykeyboard</span></pre></div>
+        <h3>Installed from the .dmg</h3>
+        <p>To update, download the newer file and drag the new app over the old one, replacing it. The Accessibility
+          permission is kept: it belongs to the signing certificate, not to that copy of the app.</p>
+        <p>To remove, drag the app from Applications to the Bin. Its settings stay behind unless you remove them too:</p>
+        <ul class="paths">
+          <li data-for="clicker both"><kbd>~/Library/Application Support/AllyClicker/</kbd> — AllyClicker's settings and your own sounds</li>
+          <li data-for="clicker both"><kbd>~/Library/Preferences/com.allyclicker.app.plist</kbd></li>
+          <li data-for="keyboard both"><kbd>~/Library/Preferences/com.umkasanki.AllyKeyboard.plist</kbd> — AllyKeyboard's settings</li>
+        </ul>
+      </section>
+
+      <section id="trouble">
+        <h2>When something is wrong</h2>
+        <details>
+          <summary>"The app is damaged and can't be opened"</summary>
+          <p>The same quarantine mark, worded differently. Allow it in Privacy &amp; Security as in
+            <a href="#dmg">step 4</a>; if there is no Open Anyway button this time, the
+            <a href="#dmg">Terminal command</a> is the dependable fix.</p>
+        </details>
+        <details data-for="clicker both">
+          <summary>The AllyClicker panel appears, but nothing is clicked</summary>
+          <p>Accessibility permission is missing or was lost. Check the <a href="#accessibility">list</a>; if AllyClicker
+            is there and on, turn the switch off and on again, then restart the app.</p>
+        </details>
+        <details data-for="keyboard both">
+          <summary>The keyboard appears and keys light up, but nothing is typed</summary>
+          <p>Accessibility permission is missing or was lost. Check the <a href="#accessibility">list</a>; if AllyKeyboard
+            is there and on, turn the switch off and on again, then restart the app.</p>
+        </details>
+        <details>
+          <summary>It worked, then stopped after an update</summary>
+          <p>Check Accessibility first. If the app is gone from the list entirely, add it again with <b>+</b>, then
+            restart it.</p>
+        </details>
+        <details>
+          <summary>Homebrew asks again whether I trust the collection</summary>
+          <p>It asks once for the collection and again for each app you add from it for the first time. That's expected;
+            answer yes.</p>
+        </details>
+      </section>
+
+      <section id="login">
+        <h2>The login screen</h2>
+        <p>Ally Tools run inside your session, so they can't appear on the macOS login window. macOS's own tools can:</p>
+        <ul class="reqs">
+          <li><strong>To type your password</strong> — turn on the <b>Accessibility Keyboard</b> for the login window in
+            <b>System Settings → Lock Screen → Accessibility Options…</b> It appears there after a restart.</li>
+          <li data-for="clicker both"><strong>To click there</strong> — <b>Pointer Control → Dwell</b>, in
+            System Settings → Accessibility.</li>
+        </ul>
+        <p class="small">Check it once with a restart: whether your head tracker moves the pointer on the login window
+          depends on whether it needs its own software running.</p>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <span>Ally Tools — <a href="clicker.html">AllyClicker</a> and <a href="keyboard.html">AllyKeyboard</a></span>
+    <span><a href="https://github.com/umkasanki/ally-clicker">AllyClicker on GitHub</a> ·
+      <a href="https://github.com/umkasanki/ally-keyboard">AllyKeyboard on GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+  // The app picker: remembered in the address (?app=clicker), so the detail pages can link
+  // straight to their own steps. Copy buttons put a block's commands on the clipboard.
+  (() => {
+    const apps = ['both', 'clicker', 'keyboard'];
+    const pick = app => {
+      document.body.dataset.app = app;
+      document.querySelectorAll('[data-pick]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.pick === app)));
+    };
+    const asked = new URLSearchParams(location.search).get('app');
+    pick(apps.includes(asked) ? asked : 'both');
+    document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+      pick(b.dataset.pick);
+      const u = new URL(location); u.searchParams.set('app', b.dataset.pick); history.replaceState(null, '', u);
+    }));
+    document.querySelectorAll('.code .copy').forEach(btn => btn.addEventListener('click', async () => {
+      // Only what is shown for the chosen app, without the comment lines.
+      const pre = btn.previousElementSibling.cloneNode(true);
+      pre.querySelectorAll('[data-for]').forEach(e => { if (!e.dataset.for.split(' ').includes(document.body.dataset.app)) e.remove(); });
+      pre.querySelectorAll('.c').forEach(e => e.remove());
+      const text = pre.textContent.split('\n').map(l => l.trimEnd()).filter(Boolean).join('\n');
+      try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+      catch { btn.textContent = 'Select and copy'; }
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+    }));
+  })();
+</script>
+</body>
+</html>

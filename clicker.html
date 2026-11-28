@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AllyClicker — click by pausing, for Mac</title>
+  <meta name="description" content="A native macOS dwell-click tool for head-tracker and other pointer-only users: left, right and double click, drag and scroll by holding the cursor still.">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="mark"><span></span></span>Ally Tools</a>
+    <nav>
+      <a href="index.html#why">Why two tools</a>
+      <a href="clicker.html" class="current">AllyClicker</a>
+      <a href="keyboard.html">AllyKeyboard</a>
+      <a href="install.html">Install</a>
+      <a class="star" href="https://github.com/umkasanki/ally-clicker" target="_blank" rel="noopener" aria-label="Star AllyClicker on GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>Star on GitHub</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-hero pattern">
+    <div class="container">
+      <div>
+        <a class="back" href="index.html">← Ally Tools</a>
+        <h1>AllyClicker</h1>
+        <p class="subtitle" style="margin-top:14px">The mouse actions you use every day — by pausing the cursor.</p>
+        <p class="lead">A slim panel at the edge of the screen. Rest the cursor on an action and it
+          is armed; rest it on your target and the action happens there. No hands, no physical
+          buttons. Built to replace the aging Windows Point-N-Click for a fully paralyzed user.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#install">Install AllyClicker — free</a>
+          <a class="btn btn-white" href="#how">See it work</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="images/clicker-panel.png" alt="The AllyClicker panel" width="100" height="500" style="width:90px; border-radius:10px">
+      </div>
+    </div>
+  </div>
+
+  <section id="how" class="alt">
+    <div class="container">
+      <div class="center narrow">
+        <p class="eyebrow">How it works</p>
+        <h2>Arm, aim, fire.</h2>
+        <p class="muted">Stop over a panel button: after a short pause it turns red — that action
+          is armed. Move anywhere and stop over your target. Hold still for the AutoMouse Delay and
+          the armed action fires there. Brush the panel to cancel; a re-fire gate stops
+          machine-gun clicks.</p>
+      </div>
+      <div class="clicker-demo">
+        <div class="tabs" role="tablist" aria-label="AllyClicker actions">
+          <button role="tab" data-scene="left" aria-selected="true">Left click</button>
+          <button role="tab" data-scene="right" aria-selected="false">Right click</button>
+          <button role="tab" data-scene="double" aria-selected="false">Double click</button>
+          <button role="tab" data-scene="drag" aria-selected="false">Drag</button>
+          <button role="tab" data-scene="scroll" aria-selected="false">Scroll</button>
+          <button role="tab" data-scene="brush" aria-selected="false">Brush to cancel</button>
+        </div>
+
+        <div class="stage pattern" aria-live="polite">
+          <!-- The real panel; a red layer over the armed button, as the app shows it. -->
+          <div class="panel-wrap">
+            <img class="clicker-img" src="images/clicker-panel.png" alt="The AllyClicker panel" width="100" height="500">
+            <span class="armed" aria-hidden="true"></span>
+          </div>
+
+          <div class="window">
+            <div class="window-bar"><i></i><i></i><i></i></div>
+            <div class="window-body">
+              <!-- Left click -->
+              <div class="scene" data-scene="left">
+                <div class="dialog">
+                  <strong>Send the message?</strong>
+                  <span>It goes to everyone in the thread.</span>
+                  <button class="send" data-target>Send</button>
+                </div>
+              </div>
+              <!-- Right click -->
+              <div class="scene" data-scene="right">
+                <div class="file" data-target><span class="doc"></span>Report.pdf</div>
+                <ul class="menu">
+                  <li>Open</li><li data-item>Get Info</li><li>Rename</li><li>Copy</li><li class="danger">Move to Trash</li>
+                </ul>
+                <div class="info">
+                  <strong>Report.pdf Info</strong>
+                  <span>PDF document · 248 KB</span>
+                  <span>Modified today, 10:42</span>
+                </div>
+              </div>
+              <!-- Double click -->
+              <div class="scene" data-scene="double">
+                <div class="folder-view">
+                  <div class="file" data-target><span class="fold"></span>Photos</div>
+                </div>
+                <div class="opened">
+                  <p>Photos</p>
+                  <div class="thumbs"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+              </div>
+              <!-- Drag -->
+              <div class="scene" data-scene="drag">
+                <div class="file moving" data-target><span class="doc"></span>Notes.txt</div>
+                <div class="file dest" data-dest><span class="fold"></span>Done</div>
+              </div>
+              <!-- Brush to cancel: a list, then article after article — each read in peace, then the next link -->
+              <div class="scene" data-scene="brush">
+                <div class="page" data-page="list">
+                  <p class="page-title">News</p>
+                  <a data-go>Ten quiet places to read this weekend</a>
+                  <a>How the new trains run on time</a>
+                  <a>A recipe that takes five minutes</a>
+                  <a>The week in pictures</a>
+                </div>
+                <div class="page" data-page="a1">
+                  <p class="page-title">Ten quiet places to read this weekend</p>
+                  <p class="line"></p><p class="line"></p><p class="line short"></p>
+                  <p class="line"></p><p class="line"><a class="inline" data-inline>a small library by the river</a></p><p class="line short"></p>
+                  <p class="next-label">Read next</p>
+                  <a data-go>How the new trains run on time</a>
+                </div>
+                <div class="page dense" data-page="a2">
+                  <p class="page-title">How the new trains run on time</p>
+                  <p class="line"></p><p class="line"></p><p class="line"></p><p class="line short"></p>
+                  <p class="line"></p><p class="line"></p><p class="line"><a class="inline" data-inline>the timetable, explained</a></p><p class="line short"></p>
+                  <p class="line"></p><p class="line"></p><p class="line"></p><p class="line short"></p>
+                  <p class="next-label">Read next</p>
+                  <a data-go>A recipe that takes five minutes</a>
+                </div>
+                <div class="page" data-page="a3">
+                  <p class="page-title">A recipe that takes five minutes</p>
+                  <p class="line"></p><p class="line"></p><p class="line short"></p><p class="line"></p>
+                </div>
+                <span class="calm">Reading — nothing is clicked</span>
+              </div>
+              <!-- Scroll -->
+              <div class="scene" data-scene="scroll">
+                <div class="article" data-target>
+                  <div class="article-inner">
+                    <h4>Reading, hands-free</h4>
+                    <p></p><p></p><p class="short"></p><p></p><p></p><p class="short"></p>
+                    <p></p><p></p><p class="short"></p><p></p><p></p><p class="short"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Auto-scroll's anchor, where the scroll started. -->
+          <span class="anchor" aria-hidden="true"></span>
+          <!-- The pointer. -->
+          <div class="pointer" aria-hidden="true">
+            <svg class="arrow" viewBox="0 0 24 24"><path d="M4 2l15 11-7 1.3 4 7.7-3 1.5-4-7.8L4 21z"/></svg>
+          </div>
+        </div>
+
+        <p class="caption" id="scene-caption">Rest on Left click, then on the button — it is pressed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel">
+    <div class="container">
+      <div class="row">
+        <div>
+          <p class="eyebrow">The panel</p>
+          <h3>Six buttons, every one a large target.</h3>
+          <p>A floating, always-on-top panel with a dark native look, a sliding highlight and smooth
+            collapse and expand. It never takes the focus from the app you are working in.</p>
+          <table class="actions-table">
+            <tr><th>Button</th><th>Action</th></tr>
+            <tr><td>Show / hide</td><td>Collapse or expand the panel; also its move handle</td></tr>
+            <tr><td>Left click</td><td>A single left click</td></tr>
+            <tr><td>Right click</td><td>A single right click</td></tr>
+            <tr><td>Double click</td><td>A double left click</td></tr>
+            <tr><td>Drag</td><td>Press, move, release — select text, move files</td></tr>
+            <tr><td>Middle / Scroll</td><td>Middle click over a link · auto-scroll over a page</td></tr>
+          </table>
+        </div>
+        <div class="art pattern">
+          <div class="pair">
+            <img class="panel" src="images/clicker-panel.png" alt="The AllyClicker panel" width="100" height="500" style="width:70px; border-radius:10px">
+          </div>
+        </div>
+      </div>
+
+      <div class="row flip">
+        <div>
+          <h3>Left again, without asking.</h3>
+          <p><strong>Default to Left Click</strong> arms Left again after any action fires: right-click
+            to open a menu, then rest on an item — Left is already waiting. <strong>Automatic
+            Cancel</strong> clears the armed action after one use instead of repeating it on every stop.</p>
+          <p><strong>Drag</strong> works in two pauses: hold still at the start until the button presses
+            down, move, hold still again until it lets go. If the system says the button is no longer
+            held, the drag gives up rather than leave a button pressed that isn't.</p>
+        </div>
+        <div class="art pattern">
+          <img class="framed" src="images/settings-behavior.png" alt="AllyClicker settings, Behavior tab: AutoMouse Delay, panel button, Default to Left Click, Automatic Cancel, idle-disarm, drag timings" width="740" height="752" style="max-width:420px">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <h3>Vertical or horizontal, expanded or collapsed.</h3>
+          <p>Stack the buttons in a column or a row; horizontal docks top-centre. Rest on the
+            show / hide button to fold the panel down to that one button and back; with
+            <strong>Launch collapsed</strong> it starts that way. It stays on screen when the display
+            arrangement or resolution changes.</p>
+          <p><strong>Move it hands-free:</strong> arm Drag, then rest on the show / hide button — the
+            panel follows the cursor until you hold still to drop it. The position is remembered.</p>
+        </div>
+        <div class="art pattern">
+          <div class="pair">
+            <img class="framed" src="images/panel-horizontal.png" alt="The panel laid out horizontally" width="768" height="208" style="max-width:320px">
+            <img class="framed" src="images/panel-collapsed.png" alt="The panel collapsed to its show / hide button" width="208" height="208" style="max-width:90px">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scroll" class="alt">
+    <div class="container">
+      <div class="row flip">
+        <div>
+          <p class="eyebrow">Smart Middle and auto-scroll</p>
+          <h3>One button that knows what is under the cursor.</h3>
+          <p><strong>Over a link</strong> it middle-clicks — the link opens in a new tab. <strong>Over
+            the page</strong> it starts auto-scroll: a red anchor drops where you stopped, and the page
+            scrolls the way you move away from it — farther is faster, back toward the anchor is slower.</p>
+          <p><strong>To scroll,</strong> rest on Scroll, then on the page, and move the cursor up or down in a
+            gentle zigzag, like a stretched-out letter S. A slight side-to-side sway is easier to keep up than a
+            straight line, and makes the speed easier to hold.</p>
+          <p><strong>To end it,</strong> hold still or move onto the panel; the scroll stops where you are,
+            without clicking. A short pause after scrolling keeps the next click from landing on whatever is
+            under the cursor, and the exit delay lets you pause to read without stopping the scroll.</p>
+        </div>
+        <div class="art pattern">
+          <!-- Drawn, not recorded: the scroll speed follows the cursor's distance from the anchor, as in the app. -->
+          <div class="as-demo">
+            <div class="as-stage" role="img" aria-label="Over a link the Scroll button opens it in a new tab. Over the page it drops a red anchor; the page scrolls faster the farther the cursor moves from it, slower back toward it, and stops when the cursor holds still. Then Left click is armed again, and resting on a link opens the next page.">
+              <div class="panel-wrap">
+                <img class="clicker-img" src="images/clicker-panel.png" alt="" width="100" height="500">
+                <span class="armed"></span>
+              </div>
+              <div class="window as-window">
+                <div class="as-tabs">
+                  <i></i><i></i><i></i>
+                  <span class="as-tab on">Field notes</span>
+                  <span class="as-tab as-new">Head tracking on a Mac</span>
+                </div>
+                <div class="as-view">
+                  <div class="as-inner"></div>
+                  <div class="as-bar"><i></i></div>
+                </div>
+              </div>
+              <svg class="as-line"><line x1="0" y1="0" x2="0" y2="0"/></svg>
+              <span class="anchor"></span>
+              <span class="as-chip"></span>
+              <svg class="as-hold" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/></svg>
+              <div class="pointer">
+                <svg class="arrow" viewBox="0 0 24 24"><path d="M4 2l15 11-7 1.3 4 7.7-3 1.5-4-7.8L4 21z"/></svg>
+              </div>
+            </div>
+            <ol class="as-steps">
+              <li data-step="link">Over a link — new tab</li>
+              <li data-step="drop">Over the page — anchor</li>
+              <li data-step="speed">Farther is faster</li>
+              <li data-step="back">Back is slower, then up</li>
+              <li data-step="stop">Hold still — stop</li>
+              <li data-step="open">A link — next page</li>
+            </ol>
+            <p class="as-caption" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="safety">
+    <div class="container">
+      <div class="center narrow">
+        <p class="eyebrow">Small things, every day</p>
+        <h2>Feedback you can see and hear.</h2>
+      </div>
+      <div class="grid-3">
+        <div class="tile"><h3>Brush to cancel</h3><p>A quick swipe across the panel disarms it — no button to hit. Read in peace; arm Left again when you need it.</p></div>
+        <div class="tile"><h3>Idle-disarm</h3><p>Optional: clear the armed action after a while with no movement, so a later stray move can't fire it.</p></div>
+        <div class="tile"><h3>Steady aim</h3><p>Jitter tolerance and a move threshold tune out head-tracker tremor, so a click lands where you meant.</p></div>
+        <div class="tile"><h3>Click and arming sounds</h3><p>A sound when a click fires and another when an action is armed — each with its own volume, or your own files.</p></div>
+        <div class="tile"><h3>Ripple</h3><p>A brief red ring at the cursor when a click fires — the echo of a button you cannot feel.</p></div>
+        <div class="tile"><h3>Menu bar, launch at login</h3><p>No Dock icon: Settings and Quit live in the menu bar, and the panel is there as soon as you log in.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="settings" class="alt">
+    <div class="container">
+      <div class="center narrow">
+        <p class="eyebrow">Settings</p>
+        <h2>Tuned to how you move.</h2>
+        <p class="muted">Changes apply at once and are saved by themselves; Reset to defaults brings the factory values back.</p>
+      </div>
+      <div class="gallery">
+        <figure><img src="images/settings-behavior.png" alt="Settings, Behavior tab" width="740" height="752">
+          <figcaption><strong>Behavior</strong> — pause timings to a hundredth of a second, Default to Left, Automatic Cancel, idle-disarm, tremor tolerance, auto-scroll speed and exit, launch at login.</figcaption></figure>
+        <figure><img src="images/settings-panel.png" alt="Settings, Panel tab" width="740" height="752">
+          <figcaption><strong>Panel</strong> — vertical or horizontal; turn each button on or off and reorder them; icon style and size; panel width and opacity; launch collapsed.</figcaption></figure>
+        <figure><img src="images/settings-effects.png" alt="Settings, Effects tab" width="740" height="752">
+          <figcaption><strong>Effects</strong> — sounds on or off, the click and arming sounds with preview, volume and your own files, and the ripple.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="container">
+      <div class="install">
+        <div>
+          <p class="eyebrow">Install</p>
+          <h2>Free, for macOS 14 and later.</h2>
+          <p class="muted">Install with Homebrew, then allow AllyClicker in <strong>System Settings → Privacy &amp;
+            Security → Accessibility</strong> — that is what lets it click for you.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://github.com/umkasanki/ally-clicker/releases/latest">Download the .dmg</a>
+            <a class="btn btn-white" href="install.html?app=clicker">Installation guide</a>
+          </div>
+          <p class="fine">AllyClicker runs in your session and cannot appear on the login window; macOS's own dwell
+            control and on-screen keyboard can, and the guide says where to find them.</p>
+        </div>
+<pre><span class="c"># once</span>
+brew tap umkasanki/tap
+brew trust umkasanki/tap
+
+<span class="c"># AllyClicker</span>
+brew install --cask allyclicker</pre>
+      </div>
+      <p class="muted center" style="margin-top:28px">Inspired by Point-N-Click by Polital Enterprises · button icons after DwellClick by Pilotmoon · auto-scroll after LinearMouse.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <span>Ally Tools — <a href="clicker.html">AllyClicker</a> and <a href="keyboard.html">AllyKeyboard</a></span>
+    <span><a href="https://github.com/umkasanki/ally-clicker">AllyClicker on GitHub</a> ·
+      <a href="https://github.com/umkasanki/ally-keyboard">AllyKeyboard on GitHub</a></span>
+  </div>
+</footer>
+<script src="assets/clicker-demo.js"></script>
+  <script src="assets/autoscroll-demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AllyKeyboard — an on-screen keyboard for head-tracker users</title>
+  <meta name="description" content="A native macOS on-screen keyboard for head-tracker and pointer-only users: one big button to hide it, suggestions in a column that learn your words, layouts you can change.">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="mark"><span></span></span>Ally Tools</a>
+    <nav>
+      <a href="index.html#why">Why two tools</a>
+      <a href="clicker.html">AllyClicker</a>
+      <a href="keyboard.html" class="current">AllyKeyboard</a>
+      <a href="install.html">Install</a>
+      <a class="star" href="https://github.com/umkasanki/ally-keyboard" target="_blank" rel="noopener" aria-label="Star AllyKeyboard on GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>Star on GitHub</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-hero pattern">
+    <div class="container">
+      <div>
+        <a class="back" href="index.html">← Ally Tools</a>
+        <h1>AllyKeyboard</h1>
+        <p class="subtitle" style="margin-top:14px">An on-screen keyboard that comes when you type and steps aside when you don't.</p>
+        <p class="lead">Click the keys with a head tracker, an eye tracker or a trackball. It floats above
+          every window and never takes the focus from the app you are typing into.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#install">Install AllyKeyboard — free</a>
+          <a class="btn btn-white" href="#why">Why another keyboard?</a>
+        </div>
+      </div>
+      <!-- Typing into an app: the text grows, the suggestion balloon opens under the keyboard,
+           the first word is picked. Animated by the script at the end of the page. -->
+      <div class="hero-art kb-scene" role="img" aria-label="AllyKeyboard typing into a note, key by key. Under the keyboard a balloon offers the rest of each word as it is typed; some words are picked from it, others typed to the end.">
+        <div class="kb-note" aria-hidden="true">
+          <div class="kb-note-bar"><i></i><i></i><i></i><span>Notes</span></div>
+          <p class="kb-note-text"><span class="kb-typed">Hi Sam,<br>The trip looks perfect! Thank you.</span><span class="kb-caret"></span></p>
+        </div>
+        <div class="kb-board-wrap">
+          <img class="kb-board" src="images/keyboard-panel.png" alt="" width="1702" height="632">
+          <div class="kb-keys" aria-hidden="true"></div>
+        </div>
+        <div class="kb-balloon" aria-hidden="true">
+          <div class="kb-balloon-body"></div>
+        </div>
+        <svg class="kb-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 11-7 1.3 4 7.7-3 1.5-4-7.8L4 21z"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <section id="why" class="alt">
+    <div class="container">
+      <div class="center narrow">
+        <p class="eyebrow">Why another on-screen keyboard</p>
+        <h2>Made for typing all day with your head.</h2>
+        <p class="muted">macOS comes with a good on-screen keyboard of its own, and for occasional typing it does the job
+          well. AllyKeyboard is made for a different day: typing everything with a head tracker, for hours, where
+          every extra aim costs effort.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="pill inline demand">Hide and show</span>
+          <h3>One big button — and no closing it by a near miss.</h3>
+          <p class="muted">Small title-bar buttons side by side are hard to hit with a head tracker, and closing a keyboard
+            when you meant to minimise it means a trip through settings. AllyKeyboard has a single large yellow button
+            that only ever tucks it into a small floating launcher; one click brings it back.</p>
+        </div>
+        <div class="card">
+          <span class="pill inline always">Suggestions</span>
+          <h3>Taken in at a glance.</h3>
+          <p class="muted">Suggestions in a row, right beside the keys you are aiming at, have to be read word by word.
+            AllyKeyboard shows them in a balloon above or below the keyboard, one word per line: a column is scanned in
+            one look, the keys stay clear, and the keyboard can be smaller.</p>
+        </div>
+      </div>
+      <p class="muted center" style="margin-top:28px">Like the look of Apple's keyboard? Choose the <strong>Accessibility Keyboard</strong> layout — the same keys in the same places, with AllyKeyboard's suggestions and its one-button hiding.</p>
+    </div>
+  </section>
+
+  <section id="suggestions">
+    <div class="container">
+      <div class="row">
+        <div>
+          <p class="eyebrow">Suggestions</p>
+          <h3>A column of words that knows yours.</h3>
+          <ul class="checks">
+            <li><strong>From the first letter</strong> — up to four endings of the word you are typing, yours first. <a href="#learning">How it learns ↓</a></li>
+            <li><strong>Arrow keys and Return</strong> walk the balloon and put in the chosen word — or just click it.</li>
+            <li><strong>Smart space.</strong> A picked word comes with a space; punctuation typed next takes it back.</li>
+            <li><strong>Saved phrases</strong> — a phrases key opens a list of your own sentences.</li>
+          </ul>
+          <p class="muted" style="font-size:16px">Learning stays on your Mac, and nothing typed into a password field is kept.</p>
+        </div>
+        <div class="art pattern">
+          <div class="typing">
+            <img class="panel" src="images/keyboard-panel.png" alt="AllyKeyboard" width="1702" height="632">
+            <img class="panel balloon" src="images/suggestions-balloon.png" alt="Typing “perf”: the suggestion balloon offers perfect, perfectly, perfection and performance, one per line" width="546" height="278">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="learning">
+    <div class="container">
+      <div class="learn">
+        <div class="center narrow">
+          <p class="eyebrow">Suggestions that learn</p>
+          <h2>It learns how you write.</h2>
+          <p class="muted">Not a fixed word list. AllyKeyboard keeps count of the words you finish and of which word you
+            write after which — and puts yours first. The more you type with it, the fewer letters a word takes.</p>
+        </div>
+        <div class="learn-grid">
+          <div class="learn-card">
+            <span class="learn-num">1</span>
+            <h3>Your words, first</h3>
+            <p>Every word you finish adds to its score. The words you use most go to the top of the balloon, from
+              their first letter.</p>
+          </div>
+          <div class="learn-card">
+            <span class="learn-num">2</span>
+            <h3>Names and terms it didn't know</h3>
+            <p>A word no dictionary has — a name, a street, a medicine, a command — is offered once you have typed it
+              about twice. Or add it by hand in Settings.</p>
+          </div>
+          <div class="learn-card">
+            <span class="learn-num">3</span>
+            <h3>Your phrases, word by word</h3>
+            <p>It remembers what you write after each word. After a word and a space the balloon offers what usually
+              comes next, so a phrase you use often is finished by picking, not typing.</p>
+          </div>
+        </div>
+        <div class="chain" aria-label="Typing Have, then a space: the balloon offers a; then nice; then day. Three picks finish the phrase without a letter typed.">
+            <div class="chain-step">
+              <div class="chain-field">Have <span class="kb-caret"></span></div>
+              <div class="chain-balloon"><div class="chain-row picked">a</div><div class="chain-row">fun</div><div class="chain-row">you</div></div>
+            </div>
+            <span class="chain-arrow" aria-hidden="true">→</span>
+            <div class="chain-step">
+              <div class="chain-field">Have a <span class="kb-caret"></span></div>
+              <div class="chain-balloon"><div class="chain-row picked">nice</div><div class="chain-row">good</div><div class="chain-row">great</div></div>
+            </div>
+            <span class="chain-arrow" aria-hidden="true">→</span>
+            <div class="chain-step">
+              <div class="chain-field">Have a nice <span class="kb-caret"></span></div>
+              <div class="chain-balloon"><div class="chain-row picked">day</div><div class="chain-row">weekend</div><div class="chain-row">trip</div></div>
+            </div>
+        </div>
+        <p class="chain-caption">Three picks, not a letter typed — once you have written the phrase a couple of times before.</p>
+        <p class="learn-fine">It goes by what you have written before, not by meaning: only the word before counts. Words you
+          stop using fade — a word's score halves for every month without use — so last year's project makes way for
+          this one. It all stays on your Mac; nothing typed into a password field is learned, and learning can be
+          turned off in Settings.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="typing" class="alt">
+    <div class="container">
+      <div class="row flip">
+        <div>
+          <p class="eyebrow">Two languages, one key</p>
+          <h3>The letters you see are the letters you get.</h3>
+          <p>The language key shows the flag of the input source in use and switches to the next one enabled in
+            macOS with a single click. The keys relabel at once and type in the new language.</p>
+        </div>
+        <div class="art pattern"><div class="marked" style="overflow:hidden;border-radius:2.4% / 6%"><img class="panel" src="images/keyboard-panel.png" alt="The keyboard with the language key, showing a flag, marked" width="1702" height="632" style="width:100%;filter:none"><span class="mark-ring" style="left:92.6%;top:10.0%;width:6.9%;height:16.6%"></span></div></div>
+      </div>
+      <div class="row">
+        <div>
+          <p class="eyebrow">Moving around the text</p>
+          <h3>Home, Page Up, Page Down, End.</h3>
+          <p>For people who work with text all day, the Extended layout has a column of navigation keys beside the
+            arrows: to the start or end of the line, a screen up or down, without reaching for a scroll bar. With ⇧
+            armed they select as they move; with ⌘, Home and End go to the start and end of the whole document.</p>
+        </div>
+        <div class="art pattern"><div class="marked" style="overflow:hidden;border-radius:2.4% / 6%"><img class="panel" src="images/keyboard-panel.png" alt="The keyboard with the Home, Up, Down and End keys marked" width="1702" height="632" style="width:100%;filter:none"><span class="mark-ring" style="left:86.6%;top:24.3%;width:6.9%;height:59.6%"></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <div class="center narrow">
+        <p class="eyebrow">Typing</p>
+        <h2>Small comforts that add up.</h2>
+      </div>
+      <div class="grid-3">
+        <div class="tile"><h3>Never steals focus</h3><p>A panel above every window, full-screen apps included; clicking a key never takes the focus from where you type.</p></div>
+        <div class="tile"><h3>Sticky modifiers</h3><p>⇧ ⌃ ⌥ ⌘ and fn wait for the next key and light up red — no holding two keys at once.</p></div>
+        <div class="tile"><h3>Quiet, large keys</h3><p>Letters bright, service keys dimmed until the pointer is on them; a pointing hand over every key.</p></div>
+        <div class="tile"><h3>Drag to move</h3><p>Drag any key to move the keyboard; a plain click still types.</p></div>
+        <div class="tile"><h3>Show by itself</h3><p>Optional: a click into an empty text field brings the keyboard up, and a click elsewhere tucks it away.</p></div>
+        <div class="tile"><h3>App switcher</h3><p>The running apps as large icons; picking one also restores its minimised windows, which ⌘Tab does not.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="layouts" class="alt">
+    <div class="container">
+      <div class="row flip">
+        <div>
+          <p class="eyebrow">Layouts you can change</p>
+          <h3>Four built in, and any of your own.</h3>
+          <p><strong>Standard</strong>, <strong>Standard Multilingual</strong>, <strong>Extended</strong> and
+            <strong>Accessibility Keyboard</strong> — macOS's own, with a real fn key and half-height arrows. Switch from
+            the menus or a key.</p>
+          <p>A <strong>click-only editor</strong>: no drag and drop, no double clicks, nothing shown only on hover.
+            Change key sizes, gaps and rows; give any key a character, text, a shortcut or a series of them, a system
+            event — sound, brightness, music, Mission Control — an app, a Shortcut or an AppleScript. Pick its icon, even
+            a second one it switches to on every other press, for a microphone key that starts and stops Dictation.
+            Layouts are shared as files.</p>
+          <a class="btn btn-white" href="https://github.com/umkasanki/ally-keyboard/blob/main/docs/LAYOUTS.md">The layout editor in detail</a>
+        </div>
+        <div class="art pattern">
+          <img class="panel" src="images/keyboard-panel.png" alt="AllyKeyboard with the Extended layout" width="1702" height="632">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="container">
+      <div class="install">
+        <div>
+          <p class="eyebrow">Install</p>
+          <h2>Free, for macOS 26 and later.</h2>
+          <p class="muted">Install with Homebrew, then allow AllyKeyboard in <strong>System Settings → Privacy &amp;
+            Security → Accessibility</strong> — that is what lets it type for you — and restart it.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://github.com/umkasanki/ally-keyboard/releases/latest">Download the .dmg</a>
+            <a class="btn btn-white" href="install.html?app=keyboard">Installation guide</a>
+          </div>
+          <p class="fine">AllyKeyboard runs in your session and cannot appear on the login window. macOS's own
+            Accessibility Keyboard can: turn it on in System Settings → Lock Screen → Accessibility Options.</p>
+        </div>
+<pre><span class="c"># once</span>
+brew tap umkasanki/tap
+brew trust umkasanki/tap
+
+<span class="c"># AllyKeyboard</span>
+brew install --cask allykeyboard</pre>
+      </div>
+      <p class="muted center" style="margin-top:28px">Inspired by Hot Virtual Keyboard on Windows.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <span>Ally Tools — <a href="clicker.html">AllyClicker</a> and <a href="keyboard.html">AllyKeyboard</a></span>
+    <span><a href="https://github.com/umkasanki/ally-clicker">AllyClicker on GitHub</a> ·
+      <a href="https://github.com/umkasanki/ally-keyboard">AllyKeyboard on GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+  // The hero's typing scene. The cursor goes from key to key; the key under it turns grey,
+  // and red as it is pressed, as AllyKeyboard draws them (keyHover, keyPressed). A capital
+  // takes ⇧ first, which stays lit until the letter. As in the app (SuggestionSession), the
+  // balloon under the keyboard offers up to four endings from the first letter of a word,
+  // and after a space the words learned to follow the one before; with nothing to offer it
+  // goes. Some words are picked from it — its rows press like keys — others typed through.
+  (() => {
+    const scene = document.querySelector('.kb-scene');
+    if (!scene || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const board = scene.querySelector('.kb-board'), typed = scene.querySelector('.kb-typed');
+    const balloon = scene.querySelector('.kb-balloon'), body = scene.querySelector('.kb-balloon-body');
+    const pointer = scene.querySelector('.kb-cursor');
+    // Keys in the 1702 × 632 picture: left, top, width, height.
+    const K = { shift: [21, 438, 219, 83], space: [476, 529, 497, 82], '!': [577, 75, 93, 83],
+                ',': [956, 438, 93, 83], '.': [1057, 438, 93, 83] };
+    'qwertyuiop'.split('').forEach((c, i) => K[c] = [[172, 273, 375, 476, 577, 678, 779, 880, 981, 1082][i], 256, 94, 83]);
+    'asdfghjkl'.split('').forEach((c, i) => K[c] = [[198, 299, 400, 501, 602, 703, 804, 905, 1006][i], 347, 93, 83]);
+    'zxcvbnm'.split('').forEach((c, i) => K[c] = [[248, 349, 450, 551, 653, 754, 855][i], 438, 93, 83]);
+    const lit = {};
+    for (const [id, [x, y, w, h]] of Object.entries(K)) {
+      const el = document.createElement('span'); el.className = 'kb-key';
+      Object.assign(el.style, { left: x / 17.02 + '%', top: y / 6.32 + '%', width: w / 17.02 + '%', height: h / 6.32 + '%' });
+      scene.querySelector('.kb-keys').appendChild(el); lit[id] = el;
+    }
+    // What the balloon offers for each word typed so far: the system dictionary's endings,
+    // the user's own words first; after a space, the words that usually come next.
+    const offers = {
+      'T': ['The', 'To', 'That', 'This'],
+      't': ['the', 'to', 'that', 'this'], 'tr': ['try', 'true', 'trip', 'travel'], 'tri': ['trip', 'tried', 'trying', 'trick'],
+      'trip': ['trip', 'trips'],
+      'l': ['like', 'look', 'let', 'last'], 'lo': ['look', 'looks', 'love', 'long'], 'loo': ['looks', 'look', 'looking', 'looked'],
+      'p': ['people', 'please', 'place', 'perfect'], 'pe': ['perfect', 'people', 'perhaps', 'person'],
+      'per': ['perfect', 'perhaps', 'person', 'period'], 'perf': ['perfect', 'perfectly', 'perfection', 'performance'],
+      'Th': ['The', 'That', 'This', 'Thank'], 'Tha': ['Thank', 'That', 'Thanks', 'Than'],
+      'Thank ': ['you'],                                   // learned: what follows "Thank"
+    };
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const greeting = 'Hi Sam,\n';
+    const show = t => { typed.textContent = t; typed.innerHTML = typed.innerHTML.replace(/\n/g, '<br>'); };
+    // The word being typed, and the balloon for it.
+    const partial = t => { const m = t.match(/[A-Za-z]+$/); return m ? m[0] : ''; };
+    let rows = [];
+    function offer(t) {
+      const p = partial(t), words = offers[p] || (p ? null : offers[t.split(/\s+/).slice(-2).join(' ')]) || [];
+      body.innerHTML = '';
+      rows = words.map(w => { const r = document.createElement('div'); r.className = 'kb-row';
+        const b = document.createElement('b'); b.textContent = w.slice(0, p.length);
+        r.append(b, document.createTextNode(w.slice(p.length))); body.appendChild(r); return r; });
+      balloon.classList.toggle('on', rows.length > 0);
+    }
+    // Where things are, in the scene's pixels.
+    const keyAt = id => { const s = scene.getBoundingClientRect(), b = board.getBoundingClientRect(), [x, y, w, h] = K[id];
+      return { x: b.left - s.left + (x + w * .55) / 1702 * b.width, y: b.top - s.top + (y + h * .62) / 632 * b.height }; };
+    const rowAt = r => { const s = scene.getBoundingClientRect(), b = r.getBoundingClientRect();
+      return { x: b.left - s.left + Math.min(b.width * .45, 70), y: b.top - s.top + b.height * .55 }; };
+    let at = { x: 0, y: 0 };
+    const place = p => { at = p; pointer.style.transform = `translate(${p.x}px, ${p.y}px)`; };
+    const move = (to, ms) => new Promise(done => { const from = at, t0 = performance.now();
+      const f = now => { const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+        place({ x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e }); k < 1 ? requestAnimationFrame(f) : done(); };
+      requestAnimationFrame(f); });
+    // Rest on a key or a row, then press it.
+    async function press(el, to, ms = 230) {
+      await move(to, ms);
+      el.classList.add('hover');
+      await sleep(260);
+      el.classList.add('down');
+      await sleep(160);
+      el.classList.remove('down', 'hover');
+    }
+    async function type(text, t) {
+      for (const ch of text) {
+        if (ch !== ch.toLowerCase()) { await press(lit.shift, keyAt('shift')); lit.shift.classList.add('active'); }
+        const id = ch === ' ' ? 'space' : ch.toLowerCase();
+        await press(lit[id], keyAt(id));
+        lit.shift.classList.remove('active');
+        // A space or a mark right after a picked word's space takes that space's place.
+        if (ch !== ' ' && /[!.,]/.test(ch) && t.endsWith(' ')) t = t.slice(0, -1);
+        t += ch; show(t); offer(t);
+      }
+      return t;
+    }
+    // Pick a word from the balloon: it goes in place of the word being typed, with a space.
+    async function choose(word, t) {
+      const r = rows.find(x => x.textContent === word);
+      await sleep(250);
+      await press(r, rowAt(r), 520);
+      t = t.slice(0, t.length - partial(t).length) + word + ' ';
+      show(t); offer(t);
+      return t;
+    }
+    async function loop() {
+      place(keyAt('space')); pointer.classList.add('on');
+      for (;;) {
+        let t = greeting; show(t); offer(t);
+        await sleep(900);
+        t = await type('T', t);      t = await choose('The', t);       // one letter, then picked
+        t = await type('trip ', t);                                    // short: typed through
+        t = await type('loo', t);    t = await choose('looks', t);
+        t = await type('perf', t);   t = await choose('perfect', t);
+        t = await type('! Tha', t);  t = await choose('Thank', t);
+        t = await choose('you', t);                                    // the word that follows "Thank"
+        t = await type('.', t);
+        await sleep(3000);
+      }
+    }
+    let started = false;
+    new IntersectionObserver(e => { if (!started && e.some(x => x.isIntersecting)) { started = true; loop(); } }).observe(scene);
+  })();
+</script>
+</body>
+</html>

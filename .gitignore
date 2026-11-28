@@ -1,0 +1,5 @@
+# Local preview screenshots and images the pages do not use.
+mockups/
+images/autoscroll.gif
+images/menubar.png
+.DS_Store
