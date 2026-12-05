@@ -1,6 +1,6 @@
 /* Visit counts and conversions, by Umami Cloud: no cookies, no personal data.
    Loads Umami's tracker only on allytools.app itself, so local previews are not
-   counted, and reports three kinds of click as events, each with the page it
+   counted, and reports four kinds of click as events, each with the page it
    happened on:
      Download      a .dmg link (the GitHub release page)   app
      GitHub        a link to an app's repository           app, where (menu, page, footer)
